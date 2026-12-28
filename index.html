@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Satkriya — Architecture &amp; Spatial Design</title>
+    <meta
+      name="description"
+      content="Satkriya — Luxury architecture, warm tactile interiors, and serene spatial craft."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Montserrat:wght@500;600&family=Poppins:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-stage="hero">
+    <!-- Adaptive Top Navigation + Apple-Style Morphing Notch -->
+    <header class="site-header" id="siteHeader">
+      <div class="header-bar">
+        <!-- Single Continuous Satkriya Title (pushed from hero center to top: 20px) -->
+        <a href="#top" class="nav-brand" id="navBrand" aria-label="Satkriya Home">
+          <h1 class="brand-text">Satkriya</h1>
+        </a>
+
+        <!-- Single Continuous Circular Logo / Notch Trigger (glides from hero center to top-right) -->
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            type="button"
+            class="notch-trigger"
+            id="notchTrigger"
+            aria-expanded="false"
+            aria-controls="notchMenu"
+            aria-label="Toggle navigation menu"
+          >
+            <span class="trigger-logo-slot" aria-hidden="true">
+              <svg
+                class="satkriya-svg satkriya-svg--badge"
+                viewBox="0 0 240 240"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <defs>
+                  <filter id="brushTexBadge" x="-8%" y="-8%" width="116%" height="116%">
+                    <feTurbulence
+                      type="fractalNoise"
+                      baseFrequency="0.065"
+                      numOctaves="3"
+                      seed="7"
+                      result="noise"
+                    />
+                    <feDisplacementMap
+                      in="SourceGraphic"
+                      in2="noise"
+                      scale="2.4"
+                      xChannelSelector="R"
+                      yChannelSelector="G"
+                    />
+                  </filter>
+                </defs>
+                <!-- Outer distressed enso brushstroke ring -->
+                <g filter="url(#brushTexBadge)">
+                  <circle
+                    cx="120"
+                    cy="120"
+                    r="106"
+                    stroke="currentColor"
+                    stroke-width="3.2"
+                    stroke-dasharray="28 6 12 4 44 8 18 5"
+                    stroke-linecap="round"
+                    opacity="0.82"
+                  />
+                  <circle
+                    cx="121.5"
+                    cy="118.5"
+                    r="101.5"
+                    stroke="currentColor"
+                    stroke-width="5.2"
+                    stroke-dasharray="140 5 95 4 180 6"
+                    stroke-linecap="round"
+                  />
+                </g>
+                <!-- Inner solid organic ring -->
+                <ellipse
+                  cx="120"
+                  cy="120.5"
+                  rx="95.5"
+                  ry="94.5"
+                  stroke="currentColor"
+                  stroke-width="4.2"
+                  filter="url(#brushTexBadge)"
+                />
+                <!-- Wind-animated botanical stem & fan leaf/flower -->
+                <g class="botanical-sway">
+                  <!-- Tapered stem -->
+                  <path
+                    d="M118.6 198 C118.9 168 119.2 138 118.4 114 L121.6 114 C120.8 138 121.1 168 120.4 198 Z"
+                    fill="currentColor"
+                  />
+                  <!-- Fan crown / petals -->
+                  <g class="botanical-crown">
+                    <path
+                      class="leaf-outline"
+                      d="M120 114 L67.5 86.5 C67.2 76.5 72.5 66.5 82 65.5 C88.5 64.8 93 63.5 96.5 60.5 C101.5 55.8 106.8 48.5 117.5 48.5 C127 48.5 132.5 54 138 59.8 C142 64 147 64.5 153.5 65.5 C164.5 67 171.8 76.5 172.5 86 Z"
+                      stroke="currentColor"
+                      stroke-width="2.6"
+                      stroke-linejoin="round"
+                      stroke-linecap="round"
+                    />
+                    <!-- Radiating petal/leaf ribs -->
+                    <path
+                      class="leaf-rib leaf-rib--1"
+                      d="M120 114 L102.5 55.5"
+                      stroke="currentColor"
+                      stroke-width="2.3"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      class="leaf-rib leaf-rib--2"
+                      d="M120 114 L131.5 55.5"
+                      stroke="currentColor"
+                      stroke-width="2.3"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      class="leaf-rib leaf-rib--3"
+                      d="M120 114 L154 66"
+                      stroke="currentColor"
+                      stroke-width="2.3"
+                      stroke-linecap="round"
+                    />
+                  </g>
+                </g>
+              </svg>
+            </span>
+
+            <!-- Caret shown when notch is expanded -->
+            <span class="trigger-caret" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none">
+                <path d="M3.5 5.5L8 11.5L12.5 5.5H3.5Z" fill="currentColor" />
+              </svg>
+            </span>
+          </button>
+
+          <!-- Apple Dynamic-Island / Notch Style Dropdown -->
+          <div
+            class="notch-panel"
+            id="notchMenu"
+            role="region"
+            aria-label="Site navigation"
+            hidden
+          >
+            <div class="notch-inner">
+              <ul class="notch-links">
+                <li>
+                  <a
+                    href="#top"
+                    class="notch-link is-active"
+                    data-preview="assets/hero-interior.png"
+                    data-caption="Courtyard Living Pavilion"
+                    aria-current="page"
+                    >Home</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#about"
+                    class="notch-link"
+                    data-preview="assets/project-3.jpg"
+                    data-caption="Philosophy &amp; Practice"
+                    >About</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#showcase"
+                    class="notch-link"
+                    data-preview="assets/hero-interior.png"
+                    data-caption="Selected Residences"
+                    >Projects</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#contact"
+                    class="notch-link"
+                    data-preview="assets/project-2.jpg"
+                    data-caption="Studio Inquiries"
+                    >Contact</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="#milestones"
+                    class="notch-link"
+                    data-preview="assets/award-photo.png"
+                    data-caption="Honors &amp; Recognition"
+                    >Awards</a
+                  >
+                </li>
+              </ul>
+
+              <div class="notch-preview">
+                <img
+                  src="assets/hero-interior.png"
+                  alt="Satkriya architectural interior preview"
+                  id="notchPreviewImg"
+                />
+                <span class="notch-preview-caption" id="notchPreviewCaption"
+                  >Courtyard Living Pavilion</span
+                >
+              </div>
+            </div>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- LAYER 1: Scroll-Choreographed Hero & Rising Architectural Image -->
+      <section class="hero-stage" id="heroStage" aria-label="Satkriya Introduction">
+        <div class="hero-sticky">
+          <!-- Scroll Down Cue -->
+          <a href="#showcase" class="scroll-cue" id="scrollCue" aria-label="Scroll down to explore">
+            <span class="scroll-cue-text">Scroll down</span>
+            <span class="scroll-cue-line" aria-hidden="true"></span>
+          </a>
+
+          <!-- Rising Architectural Showcase Image (rises from below, framed in black, expands full-bleed) -->
+          <div class="hero-media-frame" id="showcase">
+            <div class="hero-media-bezel" id="heroBezel">
+              <img
+                src="assets/hero-interior.png"
+                alt="Satkriya warm contemporary living room opening onto a lush courtyard garden"
+                class="hero-media-img"
+                fetchpriority="high"
+              />
+              <div class="hero-media-scrim" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYER 1 FOOTER / TRANSITION: Stark Monochrome Awards Marquee -->
+      <section class="awards-section" id="awards" aria-label="Awards and Recognition">
+        <div class="marquee-viewport" id="marqueeViewport">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <!-- Logo 1: Architectural Digest AD100 -->
+              <div class="award-logo-item" aria-label="Architectural Digest AD100">
+                <svg class="award-logo-svg" viewBox="0 0 180 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <text x="0" y="29" fill="currentColor" font-family="Cormorant Garamond, Georgia, serif" font-size="30" font-weight="500" letter-spacing="2">AD</text>
+                  <text x="48" y="28" fill="currentColor" fill-opacity="0.45" font-family="Inter, sans-serif" font-size="11" font-weight="500" letter-spacing="3.5">100 · 2025</text>
+                </svg>
+              </div>
+
+              <!-- Logo 2: IIA National Award -->
+              <div class="award-logo-item" aria-label="IIA National Architecture Awards">
+                <svg class="award-logo-svg" viewBox="0 0 210 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <text x="0" y="28" fill="currentColor" font-family="Montserrat, sans-serif" font-size="18" font-weight="600" letter-spacing="5">IIA</text>
+                  <text x="46" y="27" fill="currentColor" fill-opacity="0.45" font-family="Inter, sans-serif" font-size="10.5" font-weight="400" letter-spacing="2.8">NATIONAL AWARD</text>
+                </svg>
+              </div>
+
+              <!-- Logo 3: Dezeen Awards -->
+              <div class="award-logo-item" aria-label="Dezeen Awards">
+                <svg class="award-logo-svg" viewBox="0 0 185 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <text x="0" y="28" fill="currentColor" font-family="Inter, sans-serif" font-size="21" font-weight="500" letter-spacing="-0.5">dezeen</text>
+                  <text x="82" y="27" fill="currentColor" fill-opacity="0.45" font-family="Inter, sans-serif" font-size="10.5" font-weight="400" letter-spacing="2.8">AWARDS</text>
+                </svg>
+              </div>
+
+              <!-- Repeat 3 logos within group for wide viewport density -->
+              <div class="award-logo-item" aria-hidden="true">
+                <svg class="award-logo-svg" viewBox="0 0 180 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <text x="0" y="29" fill="currentColor" font-family="Cormorant Garamond, Georgia, serif" font-size="30" font-weight="500" letter-spacing="2">AD</text>
+                  <text x="48" y="28" fill="currentColor" fill-opacity="0.45" font-family="Inter, sans-serif" font-size="11" font-weight="500" letter-spacing="3.5">100 · 2025</text>
+                </svg>
+              </div>
+
+              <div class="award-logo-item" aria-hidden="true">
+                <svg class="award-logo-svg" viewBox="0 0 210 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <text x="0" y="28" fill="currentColor" font-family="Montserrat, sans-serif" font-size="18" font-weight="600" letter-spacing="5">IIA</text>
+                  <text x="46" y="27" fill="currentColor" fill-opacity="0.45" font-family="Inter, sans-serif" font-size="10.5" font-weight="400" letter-spacing="2.8">NATIONAL AWARD</text>
+                </svg>
+              </div>
+
+              <div class="award-logo-item" aria-hidden="true">
+                <svg class="award-logo-svg" viewBox="0 0 185 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <text x="0" y="28" fill="currentColor" font-family="Inter, sans-serif" font-size="21" font-weight="500" letter-spacing="-0.5">dezeen</text>
+                  <text x="82" y="27" fill="currentColor" fill-opacity="0.45" font-family="Inter, sans-serif" font-size="10.5" font-weight="400" letter-spacing="2.8">AWARDS</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Duplicate group for seamless infinite loop -->
+            <div class="marquee-group" aria-hidden="true">
+              <div class="award-logo-item">
+                <svg class="award-logo-svg" viewBox="0 0 180 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <text x="0" y="29" fill="currentColor" font-family="Cormorant Garamond, Georgia, serif" font-size="30" font-weight="500" letter-spacing="2">AD</text>
+                  <text x="48" y="28" fill="currentColor" fill-opacity="0.45" font-family="Inter, sans-serif" font-size="11" font-weight="500" letter-spacing="3.5">100 · 2025</text>
+                </svg>
+              </div>
+
+              <div class="award-logo-item">
+                <svg class="award-logo-svg" viewBox="0 0 210 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <text x="0" y="28" fill="currentColor" font-family="Montserrat, sans-serif" font-size="18" font-weight="600" letter-spacing="5">IIA</text>
+                  <text x="46" y="27" fill="currentColor" fill-opacity="0.45" font-family="Inter, sans-serif" font-size="10.5" font-weight="400" letter-spacing="2.8">NATIONAL AWARD</text>
+                </svg>
+              </div>
+
+              <div class="award-logo-item">
+                <svg class="award-logo-svg" viewBox="0 0 185 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <text x="0" y="28" fill="currentColor" font-family="Inter, sans-serif" font-size="21" font-weight="500" letter-spacing="-0.5">dezeen</text>
+                  <text x="82" y="27" fill="currentColor" fill-opacity="0.45" font-family="Inter, sans-serif" font-size="10.5" font-weight="400" letter-spacing="2.8">AWARDS</text>
+                </svg>
+              </div>
+
+              <div class="award-logo-item">
+                <svg class="award-logo-svg" viewBox="0 0 180 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <text x="0" y="29" fill="currentColor" font-family="Cormorant Garamond, Georgia, serif" font-size="30" font-weight="500" letter-spacing="2">AD</text>
+                  <text x="48" y="28" fill="currentColor" fill-opacity="0.45" font-family="Inter, sans-serif" font-size="11" font-weight="500" letter-spacing="3.5">100 · 2025</text>
+                </svg>
+              </div>
+
+              <div class="award-logo-item">
+                <svg class="award-logo-svg" viewBox="0 0 210 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <text x="0" y="28" fill="currentColor" font-family="Montserrat, sans-serif" font-size="18" font-weight="600" letter-spacing="5">IIA</text>
+                  <text x="46" y="27" fill="currentColor" fill-opacity="0.45" font-family="Inter, sans-serif" font-size="10.5" font-weight="400" letter-spacing="2.8">NATIONAL AWARD</text>
+                </svg>
+              </div>
+
+              <div class="award-logo-item">
+                <svg class="award-logo-svg" viewBox="0 0 185 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <text x="0" y="28" fill="currentColor" font-family="Inter, sans-serif" font-size="21" font-weight="500" letter-spacing="-0.5">dezeen</text>
+                  <text x="82" y="27" fill="currentColor" fill-opacity="0.45" font-family="Inter, sans-serif" font-size="10.5" font-weight="400" letter-spacing="2.8">AWARDS</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYER 2: Stack-to-Spread Architectural Gallery + Crimson Brushelva Editorial -->
+      <section class="studio-stage" id="projects" aria-label="Satkriya Studio Philosophy">
+        <div class="studio-sticky">
+          <div class="studio-copy" id="studioCopy">
+            <div class="studio-sublinks">
+              <a href="#about">About Us</a>
+              <a href="#awards">Awards</a>
+            </div>
+            <h2 class="studio-heading">
+              A Real Studio for<br />Your Dream Home
+            </h2>
+            <a href="#projects" class="studio-cta" id="studioCta">
+              <svg
+                class="studio-cta-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 10.5L12 3L21 10.5V20C21 20.5523 20.5523 21 20 21H15V14.5C15 13.9477 14.5523 13.5 14 13.5H10C9.44772 13.5 9 13.9477 9 14.5V21H4C3.44772 21 3 20.5523 3 20V10.5Z"
+                  fill="currentColor"
+                />
+              </svg>
+              <span class="studio-cta-label" id="studioCtaLabel">Explore the Tree house</span>
+            </a>
+          </div>
+
+          <div class="studio-cards" id="studioCards" aria-label="Selected architectural works">
+            <div class="studio-marquee-track" id="studioMarqueeTrack">
+              <figure
+                class="studio-card"
+                data-index="0"
+                data-project="Courtyard Pavilion"
+                data-cta="Explore the Courtyard Pavilion"
+                data-ratio="0.75"
+              >
+                <img src="assets/project-3.jpg" alt="Lush courtyard veranda with stone stepping path" />
+              </figure>
+              <figure
+                class="studio-card is-active"
+                data-index="1"
+                data-project="The Tree house"
+                data-cta="Explore the Tree house"
+                data-ratio="0.80"
+              >
+                <img src="assets/hero-interior.png" alt="Warm teak-beamed living pavilion" />
+              </figure>
+              <figure
+                class="studio-card"
+                data-index="2"
+                data-project="Stone &amp; Tile Villa"
+                data-cta="Explore the Stone Villa"
+                data-ratio="0.75"
+              >
+                <img src="assets/project-1.png" alt="Stone masonry and terracotta tiled roof residence" />
+              </figure>
+              <figure
+                class="studio-card"
+                data-index="3"
+                data-project="Brick Pergola House"
+                data-cta="Explore the Brick House"
+                data-ratio="0.748"
+              >
+                <img src="assets/project-2.jpg" alt="Contemporary brick and pergola residence" />
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYER 3: Artistic Architectural Mosaic Grid + About Us & Project CTA -->
+      <section class="mosaic-section" id="about" aria-label="About Satkriya and Architectural Mosaic">
+        <div class="mosaic-container">
+          <!-- Editorial Header Row -->
+          <div class="mosaic-intro">
+            <div class="mosaic-intro-left">
+              <span class="mosaic-eyebrow">01 · The Practice</span>
+              <h2 class="mosaic-heading">
+                Spaces shaped by<br />timber, stone &amp; quiet light.
+              </h2>
+            </div>
+            <div class="mosaic-intro-right">
+              <p class="mosaic-lead">
+                Satkriya is an architectural and spatial design studio crafting warm, tactile residences where courtyards breathe, Mangalore tiles meet raw granite, and every threshold frames living greenery.
+              </p>
+              <a href="#about-story" class="mosaic-text-link">
+                <span>About Us &amp; Philosophy</span>
+                <span class="mosaic-link-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Responsive Artistic Mosaic Grid -->
+          <div class="mosaic-grid">
+            <!-- Tile 1: Tall Courtyard Veranda -->
+            <figure class="mosaic-tile mosaic-tile--courtyard">
+              <div class="mosaic-media">
+                <img
+                  src="assets/project-3.jpg"
+                  alt="Courtyard veranda with monstera planter and stone stepping path"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="mosaic-caption">
+                <span class="mosaic-cap-num">01</span>
+                <span>Courtyard Veranda · Bengaluru</span>
+              </figcaption>
+            </figure>
+
+            <!-- Tile 2: Artistic Pull-Quote Card -->
+            <aside class="mosaic-tile mosaic-tile--quote" id="about-story">
+              <span class="mosaic-quote-mark" aria-hidden="true">“</span>
+              <blockquote class="mosaic-quote-text">
+                Architecture is not the walls we raise, but the stillness held between earth, shadow, and breeze.
+              </blockquote>
+              <div class="mosaic-quote-footer">
+                <span class="mosaic-quote-sig">— Satkriya Studio</span>
+                <a href="#projects" class="mosaic-inline-link">Our Craft</a>
+              </div>
+            </aside>
+
+            <!-- Tile 3: Wide Living Pavilion -->
+            <figure class="mosaic-tile mosaic-tile--pavilion">
+              <div class="mosaic-media">
+                <img
+                  src="assets/hero-interior.png"
+                  alt="Warm teak-beamed living room opening onto a lush garden"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="mosaic-caption">
+                <span class="mosaic-cap-num">02</span>
+                <span>Teak Living Pavilion · Courtyard Residence</span>
+              </figcaption>
+            </figure>
+
+            <!-- Tile 4: Stone & Terracotta Roof -->
+            <figure class="mosaic-tile mosaic-tile--stone">
+              <div class="mosaic-media">
+                <img
+                  src="assets/project-1.png"
+                  alt="Random rubble stone facade and terracotta tiled pitched roof"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="mosaic-caption">
+                <span class="mosaic-cap-num">03</span>
+                <span>Terracotta &amp; Rubble Stone · The Tree House</span>
+              </figcaption>
+            </figure>
+
+            <!-- Tile 5: Brick & Pergola Cantilever -->
+            <figure class="mosaic-tile mosaic-tile--brick">
+              <div class="mosaic-media">
+                <img
+                  src="assets/project-2.jpg"
+                  alt="Contemporary exposed brick and pergola residence"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="mosaic-caption">
+                <span class="mosaic-cap-num">04</span>
+                <span>Exposed Brick &amp; Pergola · Urban Villa</span>
+              </figcaption>
+            </figure>
+
+            <!-- Tile 6: Clean Open Project CTA -->
+            <div class="mosaic-tile mosaic-tile--cta">
+              <a href="#projects" class="studio-cta mosaic-cta-btn">
+                <svg
+                  class="studio-cta-icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 10.5L12 3L21 10.5V20C21 20.5523 20.5523 21 20 21H15V14.5C15 13.9477 14.5523 13.5 14 13.5H10C9.44772 13.5 9 13.9477 9 14.5V21H4C3.44772 21 3 20.5523 3 20V10.5Z"
+                    fill="currentColor"
+                  />
+                </svg>
+                <span>Explore Projects</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYER 4: Expanding 50% Opacity Backdrop + 3-Stage Poppins/Brushelva Milestones & Parallax Photos -->
+      <section class="milestones-stage" id="milestones" aria-label="Awards and Studio Milestones">
+        <div class="milestones-sticky">
+          <!-- Expanding Background Image (starts centered, expands to fill div & reduces to 50% opacity) -->
+          <div class="milestones-bg-wrap" id="milestonesBgWrap" aria-hidden="true">
+            <img
+              src="assets/project-1.png"
+              alt=""
+              class="milestones-bg-img"
+              loading="lazy"
+            />
+          </div>
+
+          <!-- 3-Stage Editorial Stats (Top-Left, Middle, Bottom-Right) -->
+          <div class="milestone-stat milestone-stat--top-left" data-stage="1">
+            <span class="milestone-num" data-target="55" data-suffix="+">0+</span>
+            <span class="milestone-label">Awards</span>
+          </div>
+
+          <div class="milestone-stat milestone-stat--middle" data-stage="2">
+            <span class="milestone-num" data-target="120" data-suffix="+">0+</span>
+            <span class="milestone-label">Projects</span>
+          </div>
+
+          <div class="milestone-stat milestone-stat--bottom-right" data-stage="3">
+            <span class="milestone-num" data-target="14" data-suffix="+">0+</span>
+            <span class="milestone-label">Years</span>
+          </div>
+
+          <!-- Parallax Floating Award Ceremony Photos (12 Staggered Frames, Natural Blur & Depth) -->
+          <div class="parallax-awards-layer" aria-label="Award ceremony moments">
+            <figure class="parallax-award-card" data-x="-14" data-y="38" data-speed="1.15" data-w="225">
+              <img src="assets/award-photo.png" alt="Satkriya team receiving architectural award on stage" loading="lazy" />
+            </figure>
+            <figure class="parallax-award-card" data-x="28" data-y="58" data-speed="0.92" data-w="245">
+              <img src="assets/award-photo.png" alt="Satkriya principal architect honored at 50 Under 40" loading="lazy" />
+            </figure>
+            <figure class="parallax-award-card" data-x="6" data-y="86" data-speed="1.28" data-w="270">
+              <img src="assets/award-photo.png" alt="Satkriya award presentation" loading="lazy" />
+            </figure>
+            <figure class="parallax-award-card" data-x="-28" data-y="108" data-speed="1.04" data-w="235">
+              <img src="assets/award-photo.png" alt="Satkriya architectural excellence ceremony" loading="lazy" />
+            </figure>
+            <figure class="parallax-award-card" data-x="24" data-y="132" data-speed="1.22" data-w="255">
+              <img src="assets/award-photo.png" alt="Satkriya design recognition" loading="lazy" />
+            </figure>
+            <figure class="parallax-award-card" data-x="-10" data-y="156" data-speed="0.96" data-w="240">
+              <img src="assets/award-photo.png" alt="Satkriya studio honor" loading="lazy" />
+            </figure>
+            <figure class="parallax-award-card" data-x="32" data-y="178" data-speed="1.18" data-w="220">
+              <img src="assets/award-photo.png" alt="Satkriya architecture honor" loading="lazy" />
+            </figure>
+            <figure class="parallax-award-card" data-x="-22" data-y="198" data-speed="1.30" data-w="260">
+              <img src="assets/award-photo.png" alt="Satkriya design award gala" loading="lazy" />
+            </figure>
+            <figure class="parallax-award-card" data-x="12" data-y="222" data-speed="0.95" data-w="245">
+              <img src="assets/award-photo.png" alt="Satkriya residential design award" loading="lazy" />
+            </figure>
+            <figure class="parallax-award-card" data-x="-30" data-y="246" data-speed="1.12" data-w="230">
+              <img src="assets/award-photo.png" alt="Satkriya architectural recognition" loading="lazy" />
+            </figure>
+            <figure class="parallax-award-card" data-x="26" data-y="268" data-speed="1.24" data-w="250">
+              <img src="assets/award-photo.png" alt="Satkriya award stage moment" loading="lazy" />
+            </figure>
+            <figure class="parallax-award-card" data-x="-4" data-y="292" data-speed="1.02" data-w="240">
+              <img src="assets/award-photo.png" alt="Satkriya studio recognition" loading="lazy" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYER 5: Services Reveal (Low-GPU Water/Melt Clip Reveal + Brushelva Services) -->
+      <section class="services-section" id="services" aria-label="Services">
+        <div class="services-banner" id="servicesBanner">
+          <img
+            src="assets/hero-interior.png"
+            alt="Satkriya bespoke interior architecture"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="services-body">
+          <ul class="services-list" aria-label="Design disciplines">
+            <li>Interior design</li>
+            <li>Lawn Design</li>
+            <li>And Services</li>
+            <li>Interior design</li>
+            <li>Lawn Design</li>
+          </ul>
+          <figure class="services-feature">
+            <img
+              src="assets/hero-interior.png"
+              alt="Living room opening to courtyard garden"
+              loading="lazy"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- LAYER 6: Contact Section (3 Channel Cards + Map + Let's Talk Form) -->
+      <section class="contact-section" id="contact" aria-label="Contact Satkriya">
+        <div class="contact-shell">
+          <div class="contact-left">
+            <div class="contact-channels">
+              <a href="mailto:studio@satkriya.in" class="channel-card">
+                <span class="channel-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7" />
+                    <path d="M4 7L12 13L20 7" stroke="currentColor" stroke-width="1.7" />
+                  </svg>
+                </span>
+                <span class="channel-title">Email</span>
+                <span class="channel-desc">For general enquiries, documents and detailed support.</span>
+                <span class="channel-action">Email us →</span>
+              </a>
+
+              <a href="tel:+918000000000" class="channel-card">
+                <span class="channel-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M6.5 4.5H10L11.5 8.5L9.2 10.2C10.3 12.4 11.6 13.7 13.8 14.8L15.5 12.5L19.5 14V17.5C19.5 18.6 18.6 19.5 17.5 19.5C10.6 19.5 4.5 13.4 4.5 6.5C4.5 5.4 5.4 4.5 6.5 4.5Z"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span class="channel-title">Phone</span>
+                <span class="channel-desc">For studio consultations, site visits and project calls.</span>
+                <span class="channel-action">Call us →</span>
+              </a>
+
+              <a href="#contactForm" class="channel-card">
+                <span class="channel-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M12 4C7.6 4 4 7.3 4 11.4C4 13.2 4.7 14.9 5.9 16.2L5 20L9 18.9C10 19.2 11 19.4 12 19.4C16.4 19.4 20 16.1 20 12C20 7.9 16.4 4 12 4Z"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+                <span class="channel-title">WhatsApp</span>
+                <span class="channel-desc">For quick questions, updates and everyday assistance.</span>
+                <span class="channel-action">Chat with us →</span>
+              </a>
+            </div>
+
+            <div class="contact-map-card">
+              <img
+                src="assets/project-2.jpg"
+                alt="Satkriya studio location preview"
+                class="contact-map-img"
+                loading="lazy"
+              />
+              <a
+                href="https://maps.google.com/?q=Bengaluru"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="pill-cta contact-map-btn"
+              >
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M12 21C12 21 18 14.7 18 10C18 6.7 15.3 4 12 4C8.7 4 6 6.7 6 10C6 14.7 12 21 12 21Z"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                  <circle cx="12" cy="10" r="2.2" fill="currentColor" />
+                </svg>
+                <span>Open in maps</span>
+              </a>
+            </div>
+          </div>
+
+          <form class="contact-form-card" id="contactForm" novalidate>
+            <div class="contact-form-head">
+              <h2>Let’s talk</h2>
+              <p>Have a question? Send us a message and we’ll be in touch.</p>
+            </div>
+
+            <div class="contact-form-fields">
+              <div class="form-row">
+                <label class="form-field">
+                  <span class="form-label">Full name *</span>
+                  <input type="text" name="name" placeholder="Your full name" required />
+                </label>
+                <label class="form-field">
+                  <span class="form-label">Email address *</span>
+                  <input type="email" name="email" placeholder="you@example.com" required />
+                </label>
+              </div>
+
+              <div class="form-row">
+                <label class="form-field">
+                  <span class="form-label">Phone number (optional)</span>
+                  <input type="tel" name="phone" placeholder="Your phone number" />
+                </label>
+                <label class="form-field">
+                  <span class="form-label">Subject</span>
+                  <select name="subject">
+                    <option value="">What’s this about?</option>
+                    <option value="architecture">Residential Architecture</option>
+                    <option value="interiors">Interior Design</option>
+                    <option value="landscape">Lawn &amp; Landscape Design</option>
+                    <option value="general">General Inquiry</option>
+                  </select>
+                </label>
+              </div>
+
+              <label class="form-field form-field--full">
+                <span class="form-label">Message *</span>
+                <textarea name="message" placeholder="How can we help you?" required></textarea>
+              </label>
+            </div>
+
+            <div class="contact-form-actions">
+              <span class="form-required">* Required fields</span>
+              <button type="submit" class="form-submit-btn" id="contactSubmitBtn">
+                <span>Send message</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <p class="form-status" id="contactStatus" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- LAYER 7: FAQ Section -->
+      <section class="faq-section" id="faq" aria-label="Frequently Asked Questions">
+        <div class="faq-shell">
+          <div class="faq-left">
+            <h2 class="faq-heading">Frequently asked</h2>
+            <div class="faq-list" id="faqList">
+              <div class="faq-item is-open">
+                <button type="button" class="faq-question" aria-expanded="true">
+                  <span>What is the limit on what I can spend for my home?</span>
+                </button>
+                <div class="faq-answer">
+                  <p>
+                    There is no limit to the sky when it comes to beautifying a dream house of yours — from sourcing the best materials to collaborating with gifted craftsmen who put together a home just like you dreamt of.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-question" aria-expanded="false">
+                  <span>How long does a typical residential project take?</span>
+                </button>
+                <div class="faq-answer" hidden>
+                  <p>
+                    From concept and architectural drawings to final interior styling, bespoke residences typically span 12 to 24 months depending on site terrain and craft detailing.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-question" aria-expanded="false">
+                  <span>Do you handle both architecture and lawn design?</span>
+                </button>
+                <div class="faq-answer" hidden>
+                  <p>
+                    Yes. Satkriya designs the complete spatial experience — architecture, custom interiors, courtyard gardens, and landscape integration under one roof.
+                  </p>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-question" aria-expanded="false">
+                  <span>Can we schedule a private consultation with the studio?</span>
+                </button>
+                <div class="faq-answer" hidden>
+                  <p>
+                    Reach out through the form above or connect directly with the founders office to arrange an in-person studio visit or site walkthrough.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-right">
+            <div class="faq-photo-card">
+              <img src="assets/project-3.jpg" alt="Satkriya architectural courtyard" loading="lazy" />
+              <a href="#contact" class="pill-cta faq-founders-btn">
+                <span>Connect with founders office</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAYER 8: Crimson Finale Footer (#C32231; continuous nav Satkriya + logo transform here) -->
+      <footer class="finale-section" id="finale" aria-label="Satkriya Finale"></footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
