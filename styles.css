@@ -89,9 +89,9 @@ body[data-stage="finale"] {
   --nav-blur: none;
   --nav-text: #ffffff;
   --nav-text-muted: rgba(255, 255, 255, 0.8);
-  --badge-bg: #ffffff;
+  --badge-bg: #fff2f2;
   --badge-fg: #111111;
-  --badge-ring: rgba(255, 255, 255, 0.35);
+  --badge-ring: rgba(255, 242, 242, 0.45);
 }
 
 /* ==========================================================================

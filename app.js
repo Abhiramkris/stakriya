@@ -126,25 +126,27 @@
       root.style.setProperty("--hero-img-scale", imgScale.toFixed(4));
       root.style.setProperty("--hero-img-radius", `${imgRadius.toFixed(1)}px`);
 
-      // Title: Hero (50vh+16, 1.0x) -> Navbar (20px, 0.5x) -> Finale Footer (bottom center, 1.25x)
+      // Title: Hero (50vh+16, 1.0x) -> Navbar (20px, 0.5x) -> Finale Footer (250px @ 1280px = 1.5625x)
+      const finaleRatio = clamp(vw / 1280, 0.44, 1.0);
+      const finaleScale = 1.5625 * finaleRatio;
       const brandStartTop = vh * 0.5 + 16;
       const brandNavTop = 20;
-      const brandFinaleTop = vh - clamp(vh * 0.28, 175, 250);
+      const brandFinaleTop = vh - 300 * finaleRatio - clamp(vh * 0.04, 24, 42);
       const brandTop =
         finaleT > 0.001
           ? lerp(brandNavTop, brandFinaleTop, finaleT)
           : lerp(brandStartTop, brandNavTop, pushT);
       const brandScale =
         finaleT > 0.001
-          ? lerp(0.5, clamp(vw / 1280, 0.72, 1.25), finaleT)
+          ? lerp(0.5, finaleScale, finaleT)
           : lerp(1, 0.5, pushT);
       root.style.setProperty("--brand-top", `${brandTop.toFixed(1)}px`);
       root.style.setProperty("--brand-scale", brandScale.toFixed(4));
 
-      // Logo: Hero center -> Top-right badge (48px) -> Finale badge above "i"/"y" of Satkriya (68px, higher z)
+      // Logo: Hero center -> Top-right badge (48px) -> Finale 85px #FFF2F2 badge aligned on the dot of 'i'
       const logoStartSize = clamp(vw * 0.16, 126, 172);
       const logoNavSize = 48;
-      const logoFinaleSize = clamp(vw * 0.055, 52, 74);
+      const logoFinaleSize = 85 * finaleRatio;
       const logoSize =
         finaleT > 0.001
           ? lerp(logoNavSize, logoFinaleSize, finaleT)
@@ -152,7 +154,8 @@
 
       const logoStartLeft = vw * 0.5;
       const logoNavLeft = vw - clamp(vw * 0.035, 24, 52) - logoNavSize * 0.5;
-      const logoFinaleLeft = vw * 0.5 + clamp(vw * 0.095, 76, 145);
+      // Figma: Satkriya center=639.5, Ellipse 1 center=764.5 => +125px offset at 1280px
+      const logoFinaleLeft = vw * 0.5 + 125 * finaleRatio;
       const logoLeft =
         finaleT > 0.001
           ? lerp(logoNavLeft, logoFinaleLeft, finaleT)
@@ -160,7 +163,8 @@
 
       const logoStartTop = vh * 0.5 - 105;
       const logoNavTop = 20 + clamp(vw * 0.03, 28, 48);
-      const logoFinaleTop = brandFinaleTop + 14;
+      // Figma: Satkriya top=727, Ellipse 1 center=752.5 => +25.5px from Satkriya top at 1280px
+      const logoFinaleTop = brandFinaleTop + 25.5 * finaleRatio;
       const logoTop =
         finaleT > 0.001
           ? lerp(logoNavTop, logoFinaleTop, finaleT)
